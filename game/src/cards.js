@@ -52,9 +52,9 @@ const COURT_EFFECTS = {
   umbral:  { kind: 'sap',    text: 'Sap rival lane −3' },
 };
 
-// Twelve named keyword blades (three per school) take the pool to 48.
-// Pierce cuts for +2, Rally +3 beside a partner, Echo +2 beside its
-// own school, Swift draws on arrival, Guard raises 2 shield on arrival.
+// Twelve named keyword blades (three per school) take the pool to 48:
+// Pierce +2, Rally +3 with a partner, Echo +2 with its school, Swift
+// draws on arrival, Guard raises 2 shield on arrival.
 export const KEYWORDS = { Pierce: '⚔ Pierce +2 power', Rally: '⚑ Rally +3 with a partner', Echo: '◎ Echo +2 with own school', Swift: '➶ Swift: draw on arrival', Guard: '⛨ Guard: +2 shield on arrival' };
 export const UNIQUES = [
   { suit: 'tide', value: 6, cost: 2, title: 'Yuki Waveblade', keyword: 'Pierce' }, { suit: 'tide', value: 4, cost: 1, title: 'Sora Tide Archer', keyword: 'Swift' },
@@ -75,10 +75,7 @@ export function buildDeck(rng) {
     }
     deck.push({ id: nextId++, suit, value: 9, cost: 3, court: true,
       title: SUITS[suit].court, effect: COURT_EFFECTS[suit] });
-    for (const u of UNIQUES.filter(u => u.suit === suit)) {
-      deck.push({ id: nextId++, suit, value: u.value, cost: u.cost,
-        title: u.title, court: false, effect: null, keyword: u.keyword, rare: true });
-    }
+    for (const u of UNIQUES.filter(u => u.suit === suit)) deck.push({ id: nextId++, suit, value: u.value, cost: u.cost, title: u.title, court: false, effect: null, keyword: u.keyword, rare: true });
     // A second low card per suit keeps cheap combo pieces in the deck.
     deck.push({ id: nextId++, suit, value: 3, cost: 1, court: false,
       title: `${SUITS[suit].name} Ashigaru`, effect: null });
