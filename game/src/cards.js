@@ -55,24 +55,14 @@ const COURT_EFFECTS = {
 // Twelve named keyword blades (three per school) take the pool to 48.
 // Pierce cuts for +2, Rally +3 beside a partner, Echo +2 beside its
 // own school, Swift draws on arrival, Guard raises 2 shield on arrival.
-export const KEYWORDS = {
-  Pierce: '⚔ Pierce +2 power', Rally: '⚑ Rally +3 with a partner',
-  Echo: '◎ Echo +2 with own school', Swift: '➶ Swift: draw on arrival',
-  Guard: '⛨ Guard: +2 shield on arrival',
-};
+export const KEYWORDS = { Pierce: '⚔ Pierce +2 power', Rally: '⚑ Rally +3 with a partner', Echo: '◎ Echo +2 with own school', Swift: '➶ Swift: draw on arrival', Guard: '⛨ Guard: +2 shield on arrival' };
 export const UNIQUES = [
-  { suit: 'tide', value: 6, cost: 2, title: 'Yuki Waveblade', keyword: 'Pierce' },
-  { suit: 'tide', value: 4, cost: 1, title: 'Sora Tide Archer', keyword: 'Swift' },
-  { suit: 'tide', value: 8, cost: 3, title: 'Mizuchi Serpent', keyword: 'Echo' },
-  { suit: 'solar', value: 6, cost: 2, title: 'Ren Emberfang', keyword: 'Pierce' },
-  { suit: 'solar', value: 5, cost: 2, title: 'Akane Flame Dancer', keyword: 'Rally' },
-  { suit: 'solar', value: 8, cost: 3, title: 'Hinode Phoenix', keyword: 'Echo' },
-  { suit: 'verdant', value: 5, cost: 2, title: 'Hana Leafguard', keyword: 'Guard' },
-  { suit: 'verdant', value: 6, cost: 2, title: 'Kaito Thornbow', keyword: 'Pierce' },
-  { suit: 'verdant', value: 8, cost: 3, title: 'Mori the Ancient', keyword: 'Rally' },
-  { suit: 'umbral', value: 6, cost: 2, title: 'Yoru Moonblade', keyword: 'Pierce' },
-  { suit: 'umbral', value: 4, cost: 1, title: 'Tsuki Shadow', keyword: 'Swift' },
-  { suit: 'umbral', value: 8, cost: 3, title: 'Kage Nightlord', keyword: 'Echo' },
+  { suit: 'tide', value: 6, cost: 2, title: 'Yuki Waveblade', keyword: 'Pierce' }, { suit: 'tide', value: 4, cost: 1, title: 'Sora Tide Archer', keyword: 'Swift' },
+  { suit: 'tide', value: 8, cost: 3, title: 'Mizuchi Serpent', keyword: 'Echo' }, { suit: 'solar', value: 6, cost: 2, title: 'Ren Emberfang', keyword: 'Pierce' },
+  { suit: 'solar', value: 5, cost: 2, title: 'Akane Flame Dancer', keyword: 'Rally' }, { suit: 'solar', value: 8, cost: 3, title: 'Hinode Phoenix', keyword: 'Echo' },
+  { suit: 'verdant', value: 5, cost: 2, title: 'Hana Leafguard', keyword: 'Guard' }, { suit: 'verdant', value: 6, cost: 2, title: 'Kaito Thornbow', keyword: 'Pierce' },
+  { suit: 'verdant', value: 8, cost: 3, title: 'Mori the Ancient', keyword: 'Rally' }, { suit: 'umbral', value: 6, cost: 2, title: 'Yoru Moonblade', keyword: 'Pierce' },
+  { suit: 'umbral', value: 4, cost: 1, title: 'Tsuki Shadow', keyword: 'Swift' }, { suit: 'umbral', value: 8, cost: 3, title: 'Kage Nightlord', keyword: 'Echo' },
 ];
 
 let nextId = 1;
