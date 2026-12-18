@@ -6,9 +6,8 @@ import { sableIntent } from './ai.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// Painted scene per school: wave crests, a rising sun, bamboo, a moon
-// over rooftops — with a torii / keep silhouette so every card reads as
-// a place, not a pattern, even at thumbnail size.
+// Painted scene per school (wave, sun, bamboo, moon over rooftops, torii
+// silhouette on big cards) so every card reads as a place at thumbnail size.
 function artSvg(card) {
   const suit = SUITS[card.suit];
   const scene = {
@@ -135,15 +134,11 @@ export function titleOverlay(cleared = 0) {
 }
 export function codexOverlay() {
   const cards = UNIQUES.map((u, i) => cardHtml({ id: 900 + i, court: false, effect: null, rare: true, ...u }, { cls: 'small' })).join('');
-  const legend = Object.entries(KEYWORDS).map(([k, v]) => `<span class="chip mine-chip">${esc(v)}</span>`).join(' ');
-  return `<div class="overlay"><div class="panel codex">
-    <p class="kicker">THE TWELVE KEYWORD BLADES</p>
-    <h2>Codex — 48-card pool</h2>
-    <div class="codex-grid">${cards}</div>
-    <p class="legend">${legend}</p>
+  const legend = Object.entries(KEYWORDS).map(([, v]) => `<span class="chip mine-chip">${esc(v)}</span>`).join(' ');
+  return `<div class="overlay"><div class="panel codex"><p class="kicker">THE TWELVE KEYWORD BLADES</p><h2>Codex — 48-card pool</h2>
+    <div class="codex-grid">${cards}</div><p class="legend">${legend}</p>
     <p class="keys">Plus 36 school cards: values 2–8 and a court card (9) per school — heal, shield, draw, sap.</p>
-    <button id="close-help" class="primary">Back to the duel</button>
-  </div></div>`;
+    <button id="close-help" class="primary">Back to the duel</button></div></div>`;
 }
 export function helpOverlay() {
   return `<div class="overlay"><div class="panel help">

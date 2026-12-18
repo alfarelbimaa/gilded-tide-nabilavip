@@ -20,8 +20,7 @@ function duelist(name, deck) {
   return { name, life: START_LIFE, maxLife: START_LIFE, glyph: '✦', shield: 0, deck, hand: [], discard: [], lanesWon: 0 };
 }
 export const RIVALS = [
-  { name: 'Yuki the Fox', glyph: '狐', life: 26, rank: 'Gatekeeper', style: 'swift and sly — read her intent' },
-  { name: 'Daichi Stonehand', glyph: '石', life: 30, rank: 'Castle Captain', style: 'holds lanes, claims every bounty' },
+  { name: 'Yuki the Fox', glyph: '狐', life: 26, rank: 'Gatekeeper', style: 'swift and sly — read her intent' }, { name: 'Daichi Stonehand', glyph: '石', life: 30, rank: 'Castle Captain', style: 'holds lanes, claims every bounty' },
   { name: 'Shogun Kurogane', glyph: '黒', life: 34, rank: 'Final Boss', style: '34 life — bring your best combos' },
 ];
 export function createGame(seed = 'crimson-ronin', rivalIndex = 1) {
