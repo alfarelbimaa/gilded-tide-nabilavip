@@ -1,0 +1,57 @@
+// Captain Sable's brain: readable, counterable, not random. She reads
+// your lanes, defends the lane she is losing by the smallest margin,
+// presses a lane she can win cheaply, saves court cards for a swing,
+// and hoards a cheap card rather than overpaying into a lost lane.
+// Her intent line tells you her plan before she plays — counter it.
+
+import { lanePower } from './cards.js';
+import { applyEffect, ENERGY } from './state.js';
+
+export function sableIntent(state) {
+  const threats = [0, 1, 2].map(l => lanePower(state.lanes[l], l, state.round).power);
+  const worst = threats.indexOf(Math.max(...threats));
+  if (state.round >= 6) return 'Sable: “The last tides decide it. I hold nothing back.”';
+  if (Math.max(...threats) >= 12) return `Sable eyes lane ${worst + 1}: “That lane will not stand.”`;
+  if (state.foe.life <= 12) return 'Sable guards her life total and plays for shield and time.';
+  return 'Sable spreads her hand, hunting favoured suits and pairs.';
+}
+
+// Choose and place Sable's cards for the round. Returns the plays made,
+// in order, so the table can flip them one at a time.
+export function sableTurn(state) {
+  const plays = [];
+  let energy = ENERGY;
+  const foe = state.foe;
+  const score = (card, lane) => {
+    const before = lanePower(state.foeLanes[lane], lane, state.round).power;
+    const after = lanePower([...state.foeLanes[lane], card], lane, state.round).power;
+    const yours = lanePower(state.lanes[lane], lane, state.round).power;
+    let s = (after - before) * 2 - card.cost;
+    if (before <= yours && after > yours) s += 9;          // flip a lane
+    if (after === yours) s += 4;                            // deny damage
+    if (before > yours + 4) s -= 8;                         // already won: waste
+    if (card.court && state.round < 3) s -= 3;              // save the court
+    if (card.effect?.kind === 'heal' && foe.life > 24) s -= 4;
+    if (card.effect?.kind === 'shield' && foe.life <= 14) s += 5;
+    return s;
+  };
+  for (;;) {
+    let best = null;
+    for (const card of foe.hand) {
+      if (card.cost > energy) continue;
+      for (let lane = 0; lane < 3; lane++) {
+        if (state.foeLanes[lane].length >= 2) continue;
+        const s = score(card, lane);
+        if (!best || s > best.s) best = { card, lane, s };
+      }
+    }
+    if (!best || best.s < 1) break;
+    foe.hand.splice(foe.hand.indexOf(best.card), 1);
+    state.foeLanes[best.lane].push(best.card);
+    energy -= best.card.cost;
+    applyEffect(state, foe, state.you, best.card, best.lane, state.foeSap);
+    plays.push(best);
+    state.log.unshift(`Sable plays ${best.card.title} (${best.card.value}) to lane ${best.lane + 1}.`);
+  }
+  return plays;
+}
