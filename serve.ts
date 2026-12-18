@@ -12,4 +12,4 @@ createServer((req, res) => {
   if (!file.startsWith(root) || !existsSync(file)) { res.writeHead(404); return res.end('not found'); }
   res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
   res.end(readFileSync(file));
-}).listen(8080, () => console.log('Gilded Tide at http://localhost:8080'));
+}).listen(8080, () => console.log('Crimson Ronin at http://localhost:8080'));

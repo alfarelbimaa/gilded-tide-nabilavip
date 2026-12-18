@@ -1,4 +1,4 @@
-// Captain Sable's brain: readable, counterable, not random. She reads
+// your rival's brain: readable, counterable, not random. She reads
 // your lanes, defends the lane she is losing by the smallest margin,
 // presses a lane she can win cheaply, saves court cards for a swing,
 // and hoards a cheap card rather than overpaying into a lost lane.
@@ -10,13 +10,13 @@ import { applyEffect, ENERGY } from './state.js';
 export function sableIntent(state) {
   const threats = [0, 1, 2].map(l => lanePower(state.lanes[l], l, state.round).power);
   const worst = threats.indexOf(Math.max(...threats));
-  if (state.round >= 6) return 'Sable: “The last tides decide it. I hold nothing back.”';
-  if (Math.max(...threats) >= 12) return `Sable eyes lane ${worst + 1}: “That lane will not stand.”`;
-  if (state.foe.life <= 12) return 'Sable guards her life total and plays for shield and time.';
-  return 'Sable spreads her hand, hunting favoured suits and pairs.';
+  if (state.round >= 6) return `${state.foe.name}: “The last rounds decide it. I hold nothing back.”`;
+  if (Math.max(...threats) >= 12) return `${state.foe.name} eyes lane ${worst + 1}: “That lane will not stand.”`;
+  if (state.foe.life <= 12) return `${state.foe.name} guards their life total and plays for shield and time.`;
+  return `${state.foe.name} spreads their hand, hunting favoured schools and pairs.`;
 }
 
-// Choose and place Sable's cards for the round. Returns the plays made,
+// Choose and place your rival's cards for the round. Returns the plays made,
 // in order, so the table can flip them one at a time.
 export function sableTurn(state) {
   const plays = [];
@@ -57,11 +57,11 @@ export function sableTurn(state) {
     energy -= best.card.cost;
     applyEffect(state, foe, state.you, best.card, best.lane, state.foeSap);
     const combo = lanePower(state.foeLanes[best.lane], best.lane, state.round).notes
-      .filter(n => /pair|Run|resonance|Court/.test(n));
+      .filter(n => /pair|Run|resonance|Court|Pierce|Rally|Echo/.test(n));
     if (combo.length) state.banner =
-      `☾ SABLE: ${combo.join(' + ').toUpperCase()} — ${LANES[best.lane].name}`;
+      `⚔ ${state.foe.name.toUpperCase()}: ${combo.join(' + ').toUpperCase()} — ${LANES[best.lane].name}`;
     plays.push(best);
-    state.log.unshift(`Sable plays ${best.card.title} (${best.card.value}) to lane ${best.lane + 1}.`);
+    state.log.unshift(`${state.foe.name} plays ${best.card.title} (${best.card.value}) to lane ${best.lane + 1}.`);
   }
   return plays;
 }

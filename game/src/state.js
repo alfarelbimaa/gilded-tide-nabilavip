@@ -1,6 +1,6 @@
-// Duel state and rules. You and Captain Sable each hold 30 life and a
+// Duel state and rules. You and your rival each hold 30 life and a
 // hand of five. Every round you spend 4 energy placing cards into three
-// lanes (two per side); Sable answers, then each lane is scored: the
+// lanes (two per side); your rival answers, then each lane is scored: the
 // stronger side deals the difference as damage and takes the lane point.
 // Seven rounds at most — sink the Captain, or lead on life and lanes.
 
@@ -17,16 +17,23 @@ export function seededRng(seedText) {
 }
 
 function duelist(name, deck) {
-  return { name, life: START_LIFE, shield: 0, deck, hand: [], discard: [], lanesWon: 0 };
+  return { name, life: START_LIFE, maxLife: START_LIFE, glyph: '✦', shield: 0, deck, hand: [], discard: [], lanesWon: 0 };
 }
-export function createGame(seed = 'gilded-tide') {
+export const RIVALS = [
+  { name: 'Yuki the Fox', glyph: '狐', life: 26, rank: 'Gatekeeper', style: 'swift and sly — read her intent' },
+  { name: 'Daichi Stonehand', glyph: '石', life: 30, rank: 'Castle Captain', style: 'holds lanes, claims every bounty' },
+  { name: 'Shogun Kurogane', glyph: '黒', life: 34, rank: 'Final Boss', style: '34 life — bring your best combos' },
+];
+export function createGame(seed = 'crimson-ronin', rivalIndex = 1) {
   const rng = seededRng(seed);
   const you = duelist('You', buildDeck(rng));
-  const foe = duelist('Captain Sable', buildDeck(rng));
+  const rival = RIVALS[rivalIndex] || RIVALS[1];
+  const foe = duelist(rival.name, buildDeck(rng));
+  foe.life = rival.life; foe.maxLife = rival.life; foe.glyph = rival.glyph; foe.rank = rival.rank;
   for (let i = 0; i < 5; i++) { draw(you); draw(foe); }
-  return { seed, round: 1, phase: 'title', you, foe, energy: ENERGY,
+  return { seed, rivalIndex, combos: 0, round: 1, phase: 'title', you, foe, energy: ENERGY,
     lanes: [[], [], []], foeLanes: [[], [], []], sap: [0, 0, 0], foeSap: [0, 0, 0],
-    log: ['The tide brings two decks to the Sunken Court.'], banner: null,
+    log: ['Two decks are dealt at the castle gate.'], banner: null,
     lastResult: null, winner: null, playedThisRound: 0 };
 }
 export function draw(d) {
@@ -50,7 +57,8 @@ export function playCard(state, cardId, lane) {
   // A combo landing is the duel's big moment: banner it across the
   // table with the new lane score, so both players read the swing.
   const combo = lanePower(state.lanes[lane], lane, state.round).notes
-    .filter(n => /pair|Run|resonance|Court/.test(n));
+    .filter(n => /pair|Run|resonance|Court|Pierce|Rally|Echo/.test(n));
+  if (combo.length) state.combos++;
   const t = laneTotals(state, lane);
   state.banner = combo.length
     ? `✦ ${combo.join(' + ').toUpperCase()} — ${LANES[lane].name} ${t.mine} : ${t.theirs}`
@@ -59,6 +67,8 @@ export function playCard(state, cardId, lane) {
   return card;
 }
 export function applyEffect(state, self, rival, card, lane, sapAgainstRival) {
+  if (card.keyword === 'Swift') draw(self);
+  if (card.keyword === 'Guard') self.shield += 2;
   if (!card.effect) return;
   if (card.effect.kind === 'heal') self.life = Math.min(START_LIFE, self.life + 3);
   if (card.effect.kind === 'shield') self.shield += 4;
@@ -96,11 +106,11 @@ export function resolveRound(state) {
     let text = 'Lane held — no damage.';
     if (t.mine > t.theirs) {
       const dealt = damage(state.foe, t.mine - t.theirs);
-      state.you.lanesWon++; text = `You take the lane, ${dealt} damage to Sable.`;
+      state.you.lanesWon++; text = `You take the lane, ${dealt} damage to ${state.foe.name}.`;
       text += claimBounty(state, state.you, state.foe, lane);
     } else if (t.theirs > t.mine) {
       const dealt = damage(state.you, t.theirs - t.mine);
-      state.foe.lanesWon++; text = `Sable takes the lane, ${dealt} damage to you.`;
+      state.foe.lanesWon++; text = `${state.foe.name} takes the lane, ${dealt} damage to you.`;
       text += claimBounty(state, state.foe, state.you, lane);
     }
     results.push({ lane, ...t, text });

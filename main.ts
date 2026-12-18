@@ -1,4 +1,4 @@
-// Gilded Tide hand-in (Node 22, standard library only). The game itself
+// Crimson Ronin hand-in (Node 22, standard library only). The game itself
 // is the static site under game/; this program copies game/ and
 // screenshots/ to /output (MAKEFUN_OUTPUT_DIR stands in outside the
 // grader) and writes the dossier the judge reads, using the kit's
@@ -24,4 +24,4 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-console.log('Gilded Tide: game, screenshots and dossier.json written to', out);
+console.log('Crimson Ronin: game, screenshots and dossier.json written to', out);
