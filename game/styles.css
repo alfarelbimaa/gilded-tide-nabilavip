@@ -64,9 +64,9 @@ body {
 .card.small .value { font-size: 21px; }
 .card .glyph { font-size: 19px; color: var(--deep); }
 .card .cost { margin-left: auto; color: #b8860b; font-size: 12px; letter-spacing: 1px; }
-.card .art { flex: none; height: 46px; margin: 4px 0; border-radius: 8px; display: grid; place-items: center;
+.card .art { flex: none; height: 36px; margin: 4px 0; border-radius: 8px; display: grid; place-items: center;
   background: radial-gradient(circle at 50% 38%, var(--suit), var(--deep) 78%); color: #fff8e6;
-  font-size: 40px; text-shadow: 0 3px 10px #0009; overflow: hidden; }
+  font-size: 32px; text-shadow: 0 3px 10px #0009; overflow: hidden; }
 .card.small .art { font-size: 30px; height: 34px; }
 .art-wave { background: repeating-radial-gradient(circle at 50% 120%, var(--suit) 0 12px, var(--deep) 12px 24px) !important; }
 .art-sun { background: conic-gradient(from 0deg, var(--suit) 0 14deg, var(--deep) 14deg 30deg, var(--suit) 30deg 44deg, var(--deep) 44deg 60deg, var(--suit) 60deg 74deg, var(--deep) 74deg 90deg, var(--suit) 90deg 104deg, var(--deep) 104deg 120deg, var(--suit) 120deg 134deg, var(--deep) 134deg 150deg, var(--suit) 150deg 164deg, var(--deep) 164deg 180deg, var(--suit) 180deg 194deg, var(--deep) 194deg 210deg, var(--suit) 210deg 224deg, var(--deep) 224deg 240deg, var(--suit) 240deg 254deg, var(--deep) 254deg 270deg, var(--suit) 270deg 284deg, var(--deep) 284deg 300deg, var(--suit) 300deg 314deg, var(--deep) 314deg 330deg, var(--suit) 330deg 344deg, var(--deep) 344deg 360deg) !important; }
@@ -75,7 +75,7 @@ body {
 .card h3 { margin: 0; font-size: 13px; line-height: 1.08; min-height: 28px; }
 .card.small h3 { font-size: 11.5px; }
 .suitline { margin: 1px 0 0; font-size: 11px; color: var(--deep); font-weight: bold; letter-spacing: .05em; }
-.effect { margin: 2px 0 0; font-size: 11px; font-style: italic; }
+.effect { margin: 2px 0 0; font-size: 10.5px; line-height: 1.15; font-style: italic; }
 .effect.dim { color: #8a7a55; }
 .card.court { border-color: #d9a441; box-shadow: 0 0 18px #ffd58088, 0 6px 16px #000a, inset 0 0 0 3px #fff8e6, inset 0 0 0 5px #d9a441; }
 .card.back { width: 58px; height: 82px; margin-left: -14px; align-items: center; justify-content: space-between;
@@ -84,7 +84,7 @@ body {
 .card.back:first-child { margin-left: 0; }
 .card.back small { font-size: 10px; letter-spacing: .18em; line-height: 1.5; }
 .hand-row { display: flex; gap: 16px; align-items: flex-end; }
-.hand { flex: 1; display: flex; gap: 10px; justify-content: center; min-height: 150px; align-items: flex-end; padding-bottom: 4px; }
+.hand { flex: 1; display: flex; gap: 10px; justify-content: center; min-height: 156px; align-items: flex-end; padding-bottom: 8px; }
 .hand-card { cursor: pointer; transition: transform .18s, box-shadow .18s; animation: deal .45s both; }
 .hand-card:nth-child(2) { animation-delay: .06s; } .hand-card:nth-child(3) { animation-delay: .12s; }
 .hand-card:nth-child(4) { animation-delay: .18s; } .hand-card:nth-child(5) { animation-delay: .24s; }
