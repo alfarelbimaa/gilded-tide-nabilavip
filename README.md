@@ -8,7 +8,11 @@
 browser. Four suits (Tide ≈, Solar ☀, Verdant ❧, Umbral ☾), three lanes whose favoured
 suit rotates every round, and Captain Sable, an opponent whose intent you can read and
 counter. Spend 4 energy a round placing cards; matched pairs, runs, same-suit resonance
-and court cards (heal, shield, draw, sap) turn a weak hand into a winning tide. The
+and court cards (heal, shield, draw, sap) turn a weak hand into a winning tide.
+Every lane also carries a rotating bounty — heal 2, +3 shield, draw 1, or +2
+damage — claimed by whoever takes that lane, and Sable plays for the bounties
+too. Select a card and each lane previews your new power, the combo it makes,
+and whether it flips the lane; a landed combo banners across the table. The
 stronger side of each lane deals the difference as damage — sink Sable's 30 life, or
 lead after seven rounds. Title, table, victory and defeat screens; mouse and keyboard
 (1–5 pick a card, Q/W/E choose a lane, Enter ends the round, H help, R new duel);

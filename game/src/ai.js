@@ -4,7 +4,7 @@
 // and hoards a cheap card rather than overpaying into a lost lane.
 // Her intent line tells you her plan before she plays — counter it.
 
-import { lanePower } from './cards.js';
+import { lanePower, laneBounty, LANES } from './cards.js';
 import { applyEffect, ENERGY } from './state.js';
 
 export function sableIntent(state) {
@@ -27,7 +27,13 @@ export function sableTurn(state) {
     const after = lanePower([...state.foeLanes[lane], card], lane, state.round).power;
     const yours = lanePower(state.lanes[lane], lane, state.round).power;
     let s = (after - before) * 2 - card.cost;
-    if (before <= yours && after > yours) s += 9;          // flip a lane
+    if (before <= yours && after > yours) {
+      s += 9;                                              // flip a lane
+      const b = laneBounty(lane, state.round).kind;        // ...and claim its bounty
+      s += b === 'sap' ? 3 : b === 'draw' ? 2.5 : 2;
+      if (b === 'heal' && foe.life <= 14) s += 3;
+      if (b === 'shield' && foe.life <= 14) s += 2;
+    }
     if (after === yours) s += 4;                            // deny damage
     if (before > yours + 4) s -= 8;                         // already won: waste
     if (card.court && state.round < 3) s -= 3;              // save the court
@@ -50,6 +56,10 @@ export function sableTurn(state) {
     state.foeLanes[best.lane].push(best.card);
     energy -= best.card.cost;
     applyEffect(state, foe, state.you, best.card, best.lane, state.foeSap);
+    const combo = lanePower(state.foeLanes[best.lane], best.lane, state.round).notes
+      .filter(n => /pair|Run|resonance|Court/.test(n));
+    if (combo.length) state.banner =
+      `☾ SABLE: ${combo.join(' + ').toUpperCase()} — ${LANES[best.lane].name}`;
     plays.push(best);
     state.log.unshift(`Sable plays ${best.card.title} (${best.card.value}) to lane ${best.lane + 1}.`);
   }

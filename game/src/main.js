@@ -100,27 +100,28 @@ function take(duelist, suit, value) {
   return duelist.deck.pop();
 }
 function stageTable() {
-  state.phase = 'play'; state.round = 3;
-  state.you.life = 24; state.foe.life = 19; state.you.shield = 4;
-  state.you.lanesWon = 3; state.foe.lanesWon = 2; state.energy = 2;
+  state.phase = 'play'; state.round = 4;
+  state.you.life = 24; state.foe.life = 16; state.you.shield = 4;
+  state.you.lanesWon = 4; state.foe.lanesWon = 2; state.energy = 2;
   state.lanes = [
-    [take(state.you, 'tide', 6), take(state.you, 'tide', 3)],
-    [take(state.you, 'solar', 9)],
-    [take(state.you, 'umbral', 7)],
+    [take(state.you, 'tide', 9), take(state.you, 'tide', 6)],
+    [take(state.you, 'verdant', 8), take(state.you, 'verdant', 5)],
+    [take(state.you, 'solar', 5)],
   ];
   state.foeLanes = [
-    [take(state.foe, 'verdant', 5)],
     [take(state.foe, 'umbral', 6), take(state.foe, 'umbral', 4)],
     [take(state.foe, 'solar', 8)],
+    [take(state.foe, 'solar', 7)],
   ];
-  state.you.hand = [take(state.you, 'verdant', 8), take(state.you, 'tide', 9),
-    take(state.you, 'solar', 5), take(state.you, 'umbral', 3), take(state.you, 'verdant', 4)];
+  state.you.hand = [take(state.you, 'umbral', 9), take(state.you, 'tide', 5),
+    take(state.you, 'solar', 3), take(state.you, 'verdant', 4), take(state.you, 'umbral', 7)];
   state.foe.hand = state.foe.hand.slice(0, 4);
-  state.log = ['Sable plays Umbral Chartmaker (4) to lane 2.',
-    'You play Sun Herald (9) to lane 2 — heal 3 life.',
-    'You play Tide Storm Diver (6) to lane 1.'];
+  state.banner = '✦ TIDE RESONANCE +2 · COURT +1 — Harbour Lane 18 : 16';
+  state.log = ['Sable plays Umbral Chartmaker (4) to lane 1.',
+    'You play Tide Storm Diver (6) — resonance!',
+    'Harbour bounty: heal 2. Spire bounty: draw 1.'];
   ui = { selected: state.you.hand[2].id, overlay: '',
-    message: 'Sable leads lane 2 — spend your last ◆◆ to answer, or end the round?' };
+    message: 'Solar Deckhand chosen — Spire flips 7 → 14 and claims draw 1. Play it (E)?' };
 }
 const shot = params.get('shot');
 if (shot === 'table') stageTable();

@@ -21,6 +21,20 @@ export function favouredSuit(laneIndex, round) {
   return SUIT_IDS[(laneIndex + round - 1) % SUIT_IDS.length];
 }
 
+// Lane bounties: every lane carries a prize each round, claimed by
+// whoever takes that lane. The prize rotates, so a lane you would
+// normally concede can suddenly be worth a court card — and Sable
+// knows it too. Heal, shield, draw, or sap the rival's strongest lane.
+export const BOUNTIES = [
+  { kind: 'heal',   icon: '♥', label: 'Bounty: heal 2',    text: 'heals 2 life' },
+  { kind: 'shield', icon: '⛨', label: 'Bounty: +3 shield', text: 'gains 3 shield' },
+  { kind: 'draw',   icon: '✦', label: 'Bounty: draw 1',    text: 'draws a card' },
+  { kind: 'sap',    icon: '☾', label: 'Bounty: +2 damage', text: 'deals 2 extra damage' },
+];
+export function laneBounty(laneIndex, round) {
+  return BOUNTIES[(laneIndex + round * 2) % BOUNTIES.length];
+}
+
 const RANKS = [
   { value: 2, cost: 1, title: 'Deckhand' },
   { value: 3, cost: 1, title: 'Lantern Keeper' },
@@ -28,7 +42,7 @@ const RANKS = [
   { value: 5, cost: 2, title: 'Bell Ringer' },
   { value: 6, cost: 2, title: 'Storm Diver' },
   { value: 7, cost: 3, title: 'Gilded Duelist' },
-  { value: 8, cost: 3, title: 'Court Champion' },
+  { value: 8, cost: 3, title: 'Champion' },
 ];
 // Court cards carry an effect as well as power: heal, shield, draw, sap.
 const COURT_EFFECTS = {

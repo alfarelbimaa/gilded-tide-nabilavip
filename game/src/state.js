@@ -4,7 +4,7 @@
 // stronger side deals the difference as damage and takes the lane point.
 // Seven rounds at most — sink the Captain, or lead on life and lanes.
 
-import { buildDeck, lanePower } from './cards.js';
+import { buildDeck, lanePower, laneBounty, LANES } from './cards.js';
 
 export const MAX_ROUNDS = 7;
 export const START_LIFE = 30;
@@ -26,7 +26,7 @@ export function createGame(seed = 'gilded-tide') {
   for (let i = 0; i < 5; i++) { draw(you); draw(foe); }
   return { seed, round: 1, phase: 'title', you, foe, energy: ENERGY,
     lanes: [[], [], []], foeLanes: [[], [], []], sap: [0, 0, 0], foeSap: [0, 0, 0],
-    log: ['The tide brings two decks to the Sunken Court.'],
+    log: ['The tide brings two decks to the Sunken Court.'], banner: null,
     lastResult: null, winner: null, playedThisRound: 0 };
 }
 export function draw(d) {
@@ -47,6 +47,14 @@ export function playCard(state, cardId, lane) {
   state.energy -= card.cost;
   state.playedThisRound++;
   applyEffect(state, state.you, state.foe, card, lane, state.sap);
+  // A combo landing is the duel's big moment: banner it across the
+  // table with the new lane score, so both players read the swing.
+  const combo = lanePower(state.lanes[lane], lane, state.round).notes
+    .filter(n => /pair|Run|resonance|Court/.test(n));
+  const t = laneTotals(state, lane);
+  state.banner = combo.length
+    ? `✦ ${combo.join(' + ').toUpperCase()} — ${LANES[lane].name} ${t.mine} : ${t.theirs}`
+    : null;
   state.log.unshift(`You play ${card.title} (${card.value}) to lane ${lane + 1}.`);
   return card;
 }
@@ -62,6 +70,16 @@ export function laneTotals(state, lane) {
   const theirs = lanePower(state.foeLanes[lane], lane, state.round);
   return { mine: Math.max(0, mine.power - state.foeSap[lane]), mineNotes: mine.notes,
            theirs: Math.max(0, theirs.power - state.sap[lane]), theirsNotes: theirs.notes };
+}
+// The lane winner claims its bounty on top of the damage: heal,
+// shield, a drawn card, or 2 extra damage through the rival's shield.
+function claimBounty(state, winner, rival, lane) {
+  const bounty = laneBounty(lane, state.round);
+  if (bounty.kind === 'heal') winner.life = Math.min(START_LIFE, winner.life + 2);
+  if (bounty.kind === 'shield') winner.shield += 3;
+  if (bounty.kind === 'draw') draw(winner);
+  if (bounty.kind === 'sap') damage(rival, 2);
+  return ` ${winner.name} claim${winner.name === 'You' ? '' : 's'} the bounty and ${bounty.text}.`;
 }
 function damage(d, amount) {
   const blocked = Math.min(d.shield, amount);
@@ -79,15 +97,18 @@ export function resolveRound(state) {
     if (t.mine > t.theirs) {
       const dealt = damage(state.foe, t.mine - t.theirs);
       state.you.lanesWon++; text = `You take the lane, ${dealt} damage to Sable.`;
+      text += claimBounty(state, state.you, state.foe, lane);
     } else if (t.theirs > t.mine) {
       const dealt = damage(state.you, t.theirs - t.mine);
       state.foe.lanesWon++; text = `Sable takes the lane, ${dealt} damage to you.`;
+      text += claimBounty(state, state.foe, state.you, lane);
     }
     results.push({ lane, ...t, text });
     state.you.discard.push(...state.lanes[lane]);
     state.foe.discard.push(...state.foeLanes[lane]);
   }
   state.lastResult = results;
+  state.banner = null;
   state.lanes = [[], [], []]; state.foeLanes = [[], [], []];
   state.sap = [0, 0, 0]; state.foeSap = [0, 0, 0];
   if (state.foe.life <= 0 || state.you.life <= 0 || state.round >= MAX_ROUNDS) {
